@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: medinfo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: medinfo
+      POSTGRES_USER: medinfo_admin
+      POSTGRES_PASSWORD: medinfo_admin_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - medinfo-postgres-data:/var/lib/postgresql/data
+      - ../database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medinfo_admin -d medinfo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  medinfo-postgres-data:

@@ -1,0 +1,11 @@
+C:\Users\днс\Documents\New project 2\src\MedInfoSystem.Core\bin\Debug\net8.0\MedInfoSystem.Core.deps.json
+C:\Users\днс\Documents\New project 2\src\MedInfoSystem.Core\bin\Debug\net8.0\MedInfoSystem.Core.dll
+C:\Users\днс\Documents\New project 2\src\MedInfoSystem.Core\bin\Debug\net8.0\MedInfoSystem.Core.pdb
+C:\Users\днс\Documents\New project 2\src\MedInfoSystem.Core\obj\Debug\net8.0\MedInfoSystem.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\днс\Documents\New project 2\src\MedInfoSystem.Core\obj\Debug\net8.0\MedInfoSystem.Core.AssemblyInfoInputs.cache
+C:\Users\днс\Documents\New project 2\src\MedInfoSystem.Core\obj\Debug\net8.0\MedInfoSystem.Core.AssemblyInfo.cs
+C:\Users\днс\Documents\New project 2\src\MedInfoSystem.Core\obj\Debug\net8.0\MedInfoSystem.Core.csproj.CoreCompileInputs.cache
+C:\Users\днс\Documents\New project 2\src\MedInfoSystem.Core\obj\Debug\net8.0\MedInfoSystem.Core.dll
+C:\Users\днс\Documents\New project 2\src\MedInfoSystem.Core\obj\Debug\net8.0\refint\MedInfoSystem.Core.dll
+C:\Users\днс\Documents\New project 2\src\MedInfoSystem.Core\obj\Debug\net8.0\MedInfoSystem.Core.pdb
+C:\Users\днс\Documents\New project 2\src\MedInfoSystem.Core\obj\Debug\net8.0\ref\MedInfoSystem.Core.dll

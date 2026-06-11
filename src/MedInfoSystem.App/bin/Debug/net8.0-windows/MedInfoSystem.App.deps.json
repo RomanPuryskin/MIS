@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "MedInfoSystem.App/1.0.0": {
+        "dependencies": {
+          "MedInfoSystem.Core": "1.0.0"
+        },
+        "runtime": {
+          "MedInfoSystem.App.dll": {}
+        }
+      },
+      "MedInfoSystem.Core/1.0.0": {
+        "runtime": {
+          "MedInfoSystem.Core.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "MedInfoSystem.App/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "MedInfoSystem.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

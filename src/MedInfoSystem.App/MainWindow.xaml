@@ -1,0 +1,116 @@
+<Window x:Class="MedInfoSystem.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="МИС - рабочее место"
+        Width="1440"
+        Height="900"
+        MinWidth="1280"
+        MinHeight="760"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource AppBackgroundBrush}"
+        FontFamily="Segoe UI"
+        FontSize="14">
+    <DockPanel>
+        <Border DockPanel.Dock="Left"
+                Width="284"
+                Style="{StaticResource SidebarStyle}"
+                Visibility="{Binding IsAuthenticated, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Margin="24">
+                    <TextBlock Text="МИС"
+                               FontSize="28"
+                               FontWeight="SemiBold"
+                               Foreground="White" />
+                    <TextBlock Text="Клиническое рабочее место"
+                               Margin="0,4,0,0"
+                               Foreground="#BFD7D5" />
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding NavigationItems}"
+                                  Margin="12,8">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource NavigationButtonStyle}"
+                                        Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        CommandParameter="{Binding}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Description}"
+                                                   Margin="0,4,0,0"
+                                                   FontSize="12"
+                                                   TextWrapping="Wrap"
+                                                   Opacity="0.78" />
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <StackPanel Grid.Row="2"
+                            Margin="24">
+                    <TextBlock Text="{Binding CurrentUserSummary}"
+                               Foreground="#D7E8E6"
+                               TextWrapping="Wrap" />
+                    <Button Content="Выйти"
+                            Margin="0,16,0,0"
+                            Style="{StaticResource SidebarSecondaryButtonStyle}"
+                            Command="{Binding LogoutCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0"
+                    Style="{StaticResource TopBarStyle}"
+                    Visibility="{Binding IsAuthenticated, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel>
+                        <TextBlock Text="{Binding CurrentSectionTitle}"
+                                   FontSize="24"
+                                   FontWeight="SemiBold"
+                                   Foreground="#172A2A" />
+                        <TextBlock Text="{Binding CurrentSectionDescription}"
+                                   Margin="0,4,0,0"
+                                   Foreground="#60706F" />
+                    </StackPanel>
+
+                    <Border Grid.Column="1"
+                            Padding="12,8"
+                            CornerRadius="8"
+                            BorderThickness="1"
+                            BorderBrush="#D9E5E3"
+                            Background="#F7FBFA"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="{Binding RoleDisplayName}"
+                                   Foreground="#28524F"
+                                   FontWeight="SemiBold" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <ContentControl Grid.Row="1"
+                            Content="{Binding CurrentViewModel}"
+                            Margin="24" />
+        </Grid>
+    </DockPanel>
+</Window>
